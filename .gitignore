@@ -1,0 +1,14 @@
+# 构建产物
+backend/bin/
+bin/
+*.test
+*.out
+
+# 工作流运行时状态与报告（本地数据不入库）
+runs/*.json
+runs/*.pid
+runs/report-*.md
+
+# 本地环境
+*.log
+.DS_Store

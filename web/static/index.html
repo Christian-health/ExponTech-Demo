@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExponTech 存储运维管理平台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">Ex</span>
+    <div class="brand-text">
+      <div class="brand-name">ExponTech 存储运维管理平台</div>
+      <div class="brand-sub">告警 · 性能指标 | 演示环境</div>
+    </div>
+  </div>
+  <div class="status-bar" id="statusBar">
+    <span class="status-item" id="st-prom"><i class="dot"></i>Prometheus</span>
+    <span class="status-item" id="st-am"><i class="dot"></i>Alertmanager</span>
+    <span class="status-item" id="st-node"><i class="dot"></i>node_exporter</span>
+    <span class="updated" id="updatedAt"></span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <button class="nav-item active" data-view="metrics">性能指标</button>
+    <button class="nav-item" data-view="alerts">告警管理</button>
+    <div class="nav-sep"></div>
+    <button class="nav-item planned" data-feature="users">用户与权限</button>
+    <button class="nav-item planned" data-feature="config">配置管理</button>
+    <button class="nav-item planned" data-feature="tasks">任务编排</button>
+    <button class="nav-item planned" data-feature="deploy">部署升级</button>
+  </nav>
+
+  <main class="content">
+    <section id="view-metrics" class="view active">
+      <div class="grid">
+        <div class="card chart-card">
+          <div class="card-title">CPU 使用率</div>
+          <div class="chart" id="chart-cpu"></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-title">内存使用率</div>
+          <div class="chart" id="chart-mem"></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-title">磁盘 I/O（全部磁盘合计）</div>
+          <div class="chart" id="chart-io"></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-title">网络流量（不含环回）</div>
+          <div class="chart" id="chart-net"></div>
+        </div>
+        <div class="card chart-card span-2">
+          <div class="card-title">根分区空间使用率</div>
+          <div class="chart" id="chart-disk"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-alerts" class="view">
+      <div class="card">
+        <div class="card-title">活跃告警 <span class="badge-count" id="alertCount">0</span></div>
+        <table class="tbl">
+          <thead><tr>
+            <th>级别</th><th>告警名称</th><th>实例</th><th>摘要</th><th>触发时间</th><th>状态</th><th>操作</th>
+          </tr></thead>
+          <tbody id="alertsBody"><tr><td colspan="7" class="empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">平台接收的告警事件（Alertmanager webhook） <span class="badge-count" id="eventCount">0</span></div>
+        <table class="tbl">
+          <thead><tr>
+            <th>接收时间</th><th>告警名称</th><th>级别</th><th>状态</th><th>投递次数</th><th>摘要</th>
+          </tr></thead>
+          <tbody id="eventsBody"><tr><td colspan="6" class="empty">暂无事件</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toastBox" class="toast-box"></div>
+<script src="vendor/echarts.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
